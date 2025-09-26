@@ -1,0 +1,77 @@
+ATIVIDADE PROCESSUAL
+
+
+
+Qual a diferença entre programa e processo?
+Um programa é apenas um conjunto de instruções e dados armazenados em disco, ou seja, algo estático, como um arquivo executável. Já o processo é a execução desse programa: quando o sistema operacional carrega o código na memória, cria as estruturas de controle necessárias, aloca recursos e a CPU começa a rodar as instruções. Assim, um mesmo programa pode gerar múltiplos processos, cada um com memória e estado independentes.
+
+⸻
+
+Quais são os estados de um processo e quando ocorrem as transições?
+Um processo pode passar por diferentes estados: novo (quando está sendo criado), pronto (aguardando sua vez de usar a CPU), em execução (quando está sendo processado pelo processador), bloqueado/esperando (quando precisa aguardar um evento externo, como operação de I/O) e terminado (quando conclui sua execução). As mudanças de estado ocorrem conforme ele é escalonado para a CPU, suspenso para aguardar algum recurso, retomado após o recurso ficar disponível ou finalizado.
+
+⸻
+
+O que contém um Process Control Block (PCB)?
+O PCB é a estrutura que guarda todas as informações de controle de um processo. Ele inclui o identificador do processo (PID), o estado atual, o contador de programa (próxima instrução a ser executada), o conteúdo dos registradores, dados sobre o uso da memória, informações de escalonamento, além de detalhes sobre arquivos abertos e dispositivos em uso.
+
+⸻
+
+O que acontece com os recursos de um processo quando ele termina?
+Ao encerrar um processo, o sistema operacional libera automaticamente todos os recursos que ele utilizava: memória alocada (código, heap, pilha), descritores de arquivos e conexões de entrada/saída, registradores da CPU e o próprio PCB. Em sistemas Unix, se houver processos filhos, eles passam a ser controlados pelo processo init. Isso garante que não haja desperdício de recursos e evita vazamentos.
+
+⸻
+
+Qual a diferença entre fork() e exec() no UNIX?
+A chamada fork() cria um novo processo duplicando o processo pai, que passa a ter um filho com o mesmo conteúdo inicial de memória. Já a chamada exec() substitui a imagem de um processo existente por outro programa, sem gerar um novo processo. Em resumo: fork() cria, exec() substitui.
+
+⸻
+
+Como funciona a hierarquia de processos em UNIX?
+No UNIX, os processos se organizam em forma de árvore. Um processo pode gerar outro usando fork(), tornando-se seu pai. O processo filho, por sua vez, pode carregar um novo programa via exec(). Essa árvore tem como raiz o processo init (PID 1), que é o primeiro iniciado pelo sistema. Quando um processo termina, seu pai é responsável por coletar suas informações de término através de wait().
+
+⸻
+
+Compare memória compartilhada e troca de mensagens (IPC).
+Na memória compartilhada, o sistema cria uma área de RAM acessível a vários processos, que podem ler e escrever diretamente nela. Isso traz alta velocidade, mas exige sincronização manual (semáforos, mutexes). Já na troca de mensagens, não há compartilhamento de memória: a comunicação ocorre por envio e recebimento de mensagens via mecanismos do SO (como pipes, filas ou sockets). Essa abordagem é mais segura e simples de gerenciar, mas pode ser mais lenta, pois envolve cópia de dados.
+
+⸻
+
+Cite exemplos de chamadas de sistema usadas em IPC.
+Entre as chamadas de IPC estão: pipe(), que cria canais unidirecionais; shmget() e shmat(), para uso de memória compartilhada; msgsnd() e msgrcv(), para filas de mensagens; e semget() e semop(), que manipulam semáforos para sincronização.
+
+⸻
+
+Por que é importante que o sistema operacional faça gerenciamento de processos?
+Sem o gerenciamento de processos, haveria disputas caóticas por CPU, memória e outros recursos. O sistema operacional organiza a execução, distribuindo tempo de CPU, controlando acesso à memória e garantindo comunicação ordenada entre processos. Isso evita falhas, deadlocks e garante que todos os programas rodem de forma eficiente e estável.
+
+⸻
+
+Explique a diferença entre processos independentes e processos cooperativos.
+Processos independentes não interagem entre si: cada um executa isoladamente, com seu próprio espaço de memória, sem influenciar ou depender de outros. Já os processos cooperativos são criados para compartilhar dados ou recursos, podendo influenciar a execução uns dos outros, como ocorre em sistemas cliente-servidor ou em tarefas paralelas usando memória compartilhada.
+
+⸻
+
+O que é um processo zumbi em UNIX/Linux?
+Um processo zumbi é aquele que já finalizou sua execução, mas ainda mantém uma entrada na tabela de processos porque o pai não coletou seu status de término via wait(). Ele não consome CPU nem memória relevante, mas ocupa um slot na tabela até ser removido.
+
+⸻
+
+Explique a diferença entre chamadas bloqueantes e não bloqueantes em IPC.
+Nas chamadas bloqueantes, o processo fica suspenso até que a operação de comunicação termine (como aguardar a chegada de uma mensagem). Nas não bloqueantes, o processo segue executando mesmo que a operação ainda não tenha sido concluída. As bloqueantes são mais simples de usar, enquanto as não bloqueantes permitem mais flexibilidade, mas exigem controle adicional.
+
+⸻
+
+Qual a diferença entre processo pesado (process) e thread (processo leve)?
+Um processo é uma instância completa em execução, com memória e recursos próprios, isolado de outros processos. Já uma thread é uma unidade menor de execução dentro de um processo: várias threads compartilham a mesma memória e recursos, mas cada uma tem seu fluxo de execução independente. Processos são mais custosos de criar e trocar, enquanto threads são mais leves e rápidas.
+
+⸻
+
+Por que sistemas operacionais multiprogramados precisam de troca de contexto (context switch)?
+A troca de contexto permite que a CPU seja compartilhada por vários processos. Ela salva o estado do processo atual e carrega o estado de outro pronto para execução. Isso garante que todos os programas avancem, criando a sensação de paralelismo mesmo em processadores com apenas um núcleo.
+
+⸻
+
+Cite vantagens e desvantagens da comunicação via memória compartilhada.
+A principal vantagem é o desempenho, já que os processos acessam diretamente a mesma área de memória, sem cópia de dados. Porém, a desvantagem é a complexidade: é necessário usar mecanismos de sincronização para evitar inconsistências, pois múltiplos processos podem tentar acessar a mesma informação ao mesmo tempo. 
+
