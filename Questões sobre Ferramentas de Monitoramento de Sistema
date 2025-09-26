@@ -1,0 +1,45 @@
+Questões sobre Ferramentas de Monitoramento de Sistema
+
+
+Comparação de Finalidade e Acesso: Qual a principal diferença na finalidade e na forma de acesso entre o Monitor de Atividade e o top? Como o Gerenciador de Tarefas se alinha com essa distinção?
+O Monitor de Atividade, no macOS, foi feito para oferecer uma visão gráfica simples e interativa sobre o uso dos recursos do sistema. Já o top, usado no Linux, é acessado via terminal e mostra estatísticas em tempo real em formato de texto. O Gerenciador de Tarefas do Windows se aproxima mais do Monitor de Atividade, pois também usa interface gráfica e prioriza a praticidade, sendo projetado para usuários que não precisam manipular comandos diretamente.
+
+⸻
+
+Monitoramento de CPU: Como você usaria cada uma das três ferramentas para identificar qual processo está consumindo a maior parte da CPU em tempo real? Descreva os passos básicos para cada sistema operacional.
+No Windows, basta pressionar Ctrl + Shift + Esc, abrir o Gerenciador de Tarefas, ir até a aba Processos e ordenar pela coluna “CPU” para ver quem consome mais. No Linux, você abre o terminal, executa o comando top, confere a coluna %CPU e pode usar a tecla P para organizar; o htop facilita ainda mais com cores e setas. No macOS, você abre o Spotlight, digita Monitor de Atividade, entra na aba CPU e ordena pela coluna “% CPU” para identificar o processo de maior consumo.
+
+⸻
+
+Análise de Memória: O Monitor de Atividade e o Gerenciador de Tarefas apresentam detalhes sobre o uso de memória (como memória física e swap). Como o top em Linux exibe essa informação e quais métricas de memória são mais relevantes para entender o consumo de um processo?
+No Linux, o top exibe dados gerais sobre memória na parte superior da tela, mostrando Mem (uso da RAM) e Swap (memória de troca). Para cada processo, é importante observar métricas como RES (quantidade de memória física ocupada) e %MEM (porcentagem de RAM utilizada). Essas informações permitem identificar quais processos estão sobrecarregando o sistema, de forma semelhante ao que o Monitor de Atividade e o Gerenciador de Tarefas mostram em suas interfaces gráficas.
+
+⸻
+
+Processos e PIDs: Explique a importância do PID (ID do Processo) e como ele é exibido em cada uma das ferramentas. Como você usaria o PID para encerrar um processo que não responde em cada sistema operacional?
+O PID é o identificador único que o sistema atribui a cada processo em execução. Tanto no Monitor de Atividade quanto no Gerenciador de Tarefas existe uma coluna para mostrar esse número, e no top ele aparece como uma das primeiras informações listadas. Para encerrar um processo problemático, no macOS você pode clicar em “Forçar Encerrar”, no Windows em “Finalizar Tarefa”, e no Linux basta usar o comando kill [PID] no terminal.
+
+⸻
+
+Diferença na Interface: Descreva as principais diferenças na interface do usuário (UI) entre as três ferramentas. Qual delas é mais orientada a comandos de texto e qual é mais visual?
+O Gerenciador de Tarefas do Windows oferece uma interface gráfica completa com abas, gráficos e opções clicáveis. O Monitor de Atividade do macOS segue a mesma linha, também totalmente visual, com tabelas e gráficos para CPU, memória, disco e rede. Já o top, no Linux, apresenta tudo em formato de texto no terminal, controlado apenas por teclado. O htop traz melhorias, como cores e barras, mas continua sendo baseado em texto. Assim, Windows e macOS são orientados a interface gráfica, enquanto Linux foca no terminal.
+
+⸻
+
+Monitoramento de Rede: Como o Monitor de Atividade e o Gerenciador de Tarefas permitem inspecionar o tráfego de rede de diferentes aplicativos? Qual comando ou técnica similar é usada no Linux para obter informações detalhadas sobre a atividade de rede de processos?
+No Windows e no macOS, tanto o Gerenciador de Tarefas quanto o Monitor de Atividade têm abas específicas que mostram quanto cada programa envia e recebe de dados pela rede. No Linux, como o top não tem esse recurso, é preciso recorrer a utilitários extras como iftop ou nethogs, além de comandos como netstat ou ss, que detalham conexões de rede e uso por processo.
+
+⸻
+
+Análise de Disco: O Monitor de Atividade e o Gerenciador de Tarefas possuem abas ou seções dedicadas para monitorar a atividade do disco (leitura/escrita). Qual a importância de monitorar o disco e como o top (ou uma ferramenta complementar do Linux) pode ser usado para obter essa mesma informação?
+O monitoramento de disco é fundamental porque acessos intensivos podem tornar o sistema mais lento. Tanto o Monitor de Atividade quanto o Gerenciador de Tarefas exibem as taxas de leitura e gravação por processo, facilitando a detecção de gargalos. No Linux, o top não mostra isso diretamente, mas ferramentas como iotop e iostat são usadas para acompanhar em tempo real a atividade de I/O em disco.
+
+⸻
+
+Hierarquia de Processos: Em que medida o Monitor de Atividade e o Gerenciador de Tarefas são capazes de exibir a hierarquia de processos (processos pais e filhos)? E como o top pode ser configurado ou complementado com outro comando para mostrar essa hierarquia?
+O Gerenciador de Tarefas mostra parcialmente a relação de processos, agrupando alguns filhos sob seus pais na aba Processos. O Monitor de Atividade, no macOS, não exibe essa hierarquia, listando apenas os processos de forma independente. Já no Linux, o top não mostra relações por padrão, mas é possível recorrer ao comando pstree para ver a árvore de processos ou usar a tecla V em algumas versões do top para habilitar a visualização hierárquica.
+
+⸻
+
+Uso em Servidores vs. Desktops: Qual das três ferramentas é mais adequada para monitoramento em ambientes de servidor (especialmente sem interface gráfica)? Justifique sua resposta, explicando como as características de cada uma se encaixam melhor em cenários de servidor ou de desktop.
+Para servidores, a ferramenta mais prática é o top (ou variações como htop), já que esses ambientes geralmente não possuem interface gráfica e exigem monitoramento leve via terminal. Nos desktops, por outro lado, o Monitor de Atividade e o Gerenciador de Tarefas são mais indicados, pois oferecem interfaces gráficas amigáveis, com gráficos e cliques, tornando o acompanhamento simples para usuários comuns.
